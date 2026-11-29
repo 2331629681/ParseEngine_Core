@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import re
-from typing import Any
+from typing import Any, ClassVar
 
 from langchain_core.output_parsers import BaseOutputParser
 from langchain_core.prompts import ChatPromptTemplate
@@ -31,7 +31,7 @@ SYSTEM_PROMPT = """你是一个无状态、只读的数据提取 API，不是聊
 class RobustJsonParser(BaseOutputParser[dict[str, Any]]):
     """Parse JSON despite accidental fences/prefix text from a local model."""
 
-    code_block_pattern = re.compile(r"```(?:json|JSON)?\s*(.*?)\s*```", re.DOTALL)
+    code_block_pattern: ClassVar[re.Pattern[str]] = re.compile(r"```(?:json|JSON)?\s*(.*?)\s*```", re.DOTALL)
 
     def parse(self, text: str) -> dict[str, Any]:
         if not isinstance(text, str):
